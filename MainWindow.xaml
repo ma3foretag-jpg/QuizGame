@@ -1,0 +1,69 @@
+﻿<Window x:Class="QuizGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quiz Game" Height="750" Width="600">
+    <Grid Margin="10">
+        <StackPanel>
+
+            <!-- Huvudmeny -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                <Button x:Name="CreateQuizButton" Content="Skapa Quiz" Width="120" Margin="5" Click="CreateQuizButton_Click"/>
+                <Button x:Name="PlayQuizButton" Content="Spela Quiz" Width="120" Margin="5" Click="PlayQuizButton_Click"/>
+                <Button x:Name="EditQuizButton" Content="Redigera Quiz" Width="120" Margin="5" Click="EditQuizButton_Click"/>
+            </StackPanel>
+
+            <!-- Create/Edit Quiz Panel -->
+            <StackPanel x:Name="CreateEditPanel" Visibility="Collapsed">
+                <TextBlock Text="Skapa / Redigera Quiz" 
+                           FontSize="24" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <TextBlock Text="Quiz namn:"/>
+                <TextBox x:Name="QuizNameTextBox" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Fråga:"/>
+                <TextBox x:Name="QuestionTextBox" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Alternativ 1:"/>
+                <TextBox x:Name="Option1TextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Alternativ 2:"/>
+                <TextBox x:Name="Option2TextBox" Margin="0,0,0,5"/>
+                <TextBlock Text="Alternativ 3:"/>
+                <TextBox x:Name="Option3TextBox" Margin="0,0,0,5"/>
+
+                <TextBlock Text="Rätt svar (1-3):"/>
+                <TextBox x:Name="CorrectIndexTextBox" Width="50" Margin="0,0,0,5"/>
+
+                <Button x:Name="AddQuestionButton" Content="Lägg till / Uppdatera fråga" Width="200" Click="AddQuestionButton_Click"/>
+                <TextBlock Text="Frågor i quizet:" Margin="0,10,0,5"/>
+                <ListBox x:Name="QuestionsListBox" Height="150" SelectionChanged="QuestionsListBox_SelectionChanged"/>
+                <Button x:Name="SaveQuizButton" Content="Spara Quiz" Width="150" Margin="0,5,0,0" Click="SaveQuizButton_Click"/>
+                <TextBlock x:Name="SaveFeedbackText" FontWeight="Bold" Foreground="Green" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Play Quiz Panel -->
+            <StackPanel x:Name="PlayPanel" Visibility="Collapsed">
+                <TextBlock Text="Välj ett sparat quiz:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ListBox x:Name="SavedQuizListBox" Height="150" Margin="0,0,0,5"
+                         SelectionChanged="SavedQuizListBox_SelectionChanged"/>
+                <Button Content="Starta quiz" Width="120" Click="StartSelectedQuiz_Click" Margin="0,0,0,10"/>
+
+                <StackPanel x:Name="QuestionPanel" Visibility="Collapsed">
+                    <TextBlock x:Name="QuizTitleText" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="QuestionText" FontSize="16" Margin="0,0,0,5"/>
+
+                    <StackPanel>
+                        <RadioButton x:Name="Option1" GroupName="Answers" Margin="0,5,0,0"/>
+                        <RadioButton x:Name="Option2" GroupName="Answers" Margin="0,5,0,0"/>
+                        <RadioButton x:Name="Option3" GroupName="Answers" Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <Button x:Name="NextButton" Content="Svara" Width="120" Margin="0,10,0,0" Click="NextButton_Click"/>
+                    <TextBlock x:Name="AnswerFeedback" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    <TextBlock x:Name="ScoreText" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                    <TextBlock x:Name="ResultText" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Window>
